@@ -1,4 +1,5 @@
 import * as Sentry from '@sentry/react';
+import { isIndexedDBTeardownError } from '../utils/sentryFilters';
 
 /**
  * Initialize Sentry for error monitoring and performance tracking
@@ -48,6 +49,14 @@ export const initializeSentry = () => {
     // Filter out errors that are already handled
     beforeSend(event, hint) {
       const error = hint.originalException;
+
+      // Filter out IndexedDB teardown errors thrown inside Firebase on WebKit
+      const exceptionValues = (event.exception?.values ?? [])
+        .map((exception) => exception.value)
+        .filter((value): value is string => typeof value === 'string');
+      if (isIndexedDBTeardownError(error, exceptionValues)) {
+        return null;
+      }
 
       // Filter out network errors already handled by NetworkErrorBanner
       if (error instanceof Error) {
