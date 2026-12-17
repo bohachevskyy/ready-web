@@ -443,6 +443,13 @@
     "signOut": "Wyloguj się",
     "signOutHint": "Aby utrzymać serię, trzeba będzie zalogować się ponownie."
   },
+  "emailPreferences": {
+    "title": "Ustawienia e-maili",
+    "subtitle": "Wybierz, jakie e-maile wysyła Ci Readerly",
+    "marketingLabel": "E-maile z historiami i nowościami",
+    "marketingHint": "Historie wybrane dla Ciebie i nowości od Readerly. E-maile dotyczące konta, np. logowanie i reset hasła, zawsze dotrą.",
+    "saveFailed": "Nie udało się zapisać ustawień e-maili. Spróbuj ponownie."
+  },
   "data": {
     "months": [
       "Styczeń",

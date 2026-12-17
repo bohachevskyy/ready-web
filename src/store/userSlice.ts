@@ -16,6 +16,8 @@ interface User {
   birth_month?: number
   birth_year?: number
   native_language?: string
+  // Set when the user opted out of marketing email (null/absent = subscribed)
+  marketing_emails_opted_out_at?: string | null
 }
 
 interface UserState {
@@ -43,6 +45,10 @@ export interface UpdateUserProfileRequest {
   birth_year?: number
   native_language?: string
   language_level?: number
+}
+
+export interface UpdateMarketingEmailsRequest {
+  enabled: boolean
 }
 
 export interface UpdateUserProfileResponse {
@@ -92,6 +98,34 @@ export const updateLanguageLevel = createAsyncThunk<
       return
     } catch (error) {
       return rejectWithValue(error instanceof Error ? error.message : 'Failed to update language level')
+    }
+  }
+)
+
+// Async thunk to turn marketing email (story emails, news) on or off
+export const updateMarketingEmails = createAsyncThunk<
+  User,
+  UpdateMarketingEmailsRequest,
+  { rejectValue: string }
+>(
+  'user/updateMarketingEmails',
+  async ({ enabled }, { rejectWithValue }) => {
+    try {
+      const response = await fetchWithAuth(`${API_BASE_URL}/users`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ marketing_emails: enabled }),
+      })
+
+      if (!response.ok) {
+        throw new Error('Failed to update email preferences')
+      }
+
+      return await response.json()
+    } catch (error) {
+      return rejectWithValue(error instanceof Error ? error.message : 'Failed to update email preferences')
     }
   }
 )
@@ -162,6 +196,11 @@ export const userSlice = createSlice({
       .addCase(updateLanguageLevel.rejected, (state, action) => {
         state.isUpdating = false
         state.error = action.payload || 'Failed to update language level'
+      })
+
+      // Update marketing email preference
+      .addCase(updateMarketingEmails.fulfilled, (state, action) => {
+        state.profile = action.payload
       })
 
       // Update user profile

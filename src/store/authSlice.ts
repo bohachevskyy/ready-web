@@ -14,6 +14,8 @@ interface User {
   birth_month?: number
   birth_year?: number
   native_language?: string
+  // Set when the user opted out of marketing email (null/absent = subscribed)
+  marketing_emails_opted_out_at?: string | null
 }
 
 interface AuthState {

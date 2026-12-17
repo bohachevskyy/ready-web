@@ -369,6 +369,13 @@
     "languageComplexity": "언어 복잡도",
     "backToHome": "홈으로 돌아가기"
   },
+  "emailPreferences": {
+    "title": "이메일 설정",
+    "subtitle": "Readerly가 보내는 이메일을 선택하세요",
+    "marketingLabel": "스토리 및 소식 이메일",
+    "marketingHint": "나에게 맞춘 스토리와 Readerly 소식. 로그인, 비밀번호 재설정 등 계정 관련 이메일은 항상 발송됩니다.",
+    "saveFailed": "이메일 설정을 저장하지 못했습니다. 다시 시도해 주세요."
+  },
   "data": {
     "months": [
       "1월",

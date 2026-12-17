@@ -401,6 +401,13 @@
     "languageComplexity": "言語複雑性",
     "backToHome": "ホームに戻る"
   },
+  "emailPreferences": {
+    "title": "メールの設定",
+    "subtitle": "Readerly から届くメールを選べます",
+    "marketingLabel": "ストーリーとお知らせのメール",
+    "marketingHint": "あなたに合わせたストーリーと Readerly からのお知らせ。ログインやパスワード再設定など、アカウントに関するメールは常に届きます。",
+    "saveFailed": "メールの設定を保存できませんでした。もう一度お試しください。"
+  },
   "data": {
     "months": [
       "1月",
