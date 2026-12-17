@@ -416,6 +416,13 @@
     "signOut": "Sign out",
     "signOutHint": "You'll need to sign back in to keep your streak."
   },
+  "emailPreferences": {
+    "title": "Email preferences",
+    "subtitle": "Choose which emails Readerly sends you",
+    "marketingLabel": "Story emails and news",
+    "marketingHint": "Stories picked for you and news from Readerly. Emails about your account, like sign-in and password resets, always arrive.",
+    "saveFailed": "Couldn't save your email preferences. Please try again."
+  },
   "data": {
     "months": [
       "January",

@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, Lock } from 'lucide-react';
 import { AccountSettingsForm } from './AccountSettingsForm';
 import { FeedbackSection } from './FeedbackSection';
+import { EmailPreferencesSection } from './EmailPreferencesSection';
 import { NavigationBar } from './NavigationBar';
 import { useAppDispatch, useAppSelector } from '../store/store';
 import { clearAuth, setUser } from '../store/authSlice';
@@ -96,6 +97,7 @@ export function AccountSettingsPage() {
           </div>
 
           <AccountSettingsForm resetKey="account-page" />
+          <EmailPreferencesSection />
           <FeedbackSection />
 
           {/* Danger zone */}

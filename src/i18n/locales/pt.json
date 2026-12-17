@@ -443,6 +443,13 @@
     "signOut": "Sair",
     "signOutHint": "Você precisará entrar novamente para manter sua sequência."
   },
+  "emailPreferences": {
+    "title": "Preferências de e-mail",
+    "subtitle": "Escolha quais e-mails a Readerly envia para você",
+    "marketingLabel": "E-mails com histórias e novidades",
+    "marketingHint": "Histórias escolhidas para você e novidades da Readerly. E-mails sobre sua conta, como login e redefinição de senha, sempre chegam.",
+    "saveFailed": "Não foi possível salvar suas preferências de e-mail. Tente novamente."
+  },
   "data": {
     "months": [
       "Janeiro",
